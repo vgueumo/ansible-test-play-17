@@ -1,0 +1,28 @@
+---
+- hosts: ws
+  become: yes
+  # become_user: root
+  gather_facts: yes
+  tasks:
+    - name: check memory
+      shell: free -m
+      ignore_errors: yes
+    - name: create file
+      file:
+        path: /tmp/playbooks
+        state: touch
+
+    - name: create directory
+      file:
+        path: /tmp/learning
+        state: directory
+    - name: create group
+      group:
+        name: security
+        state: present
+    - name: install apache
+      command: sudo yum install httpd -y
+    - name: check uptime
+      shell: uptime
+    - name: command
+      shell: cat /etc/passwd | grep root # | , > , >> , &&

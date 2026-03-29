@@ -1,0 +1,13 @@
+.ansible/
+.bash_history
+.bash_logout
+.bashrc
+.cache/
+.copilot/
+.dotnet/
+.profile
+.ssh/
+.sudo_as_admin_successful
+.vscode-server/
+.wget-hsts
+ansible-key.pem
